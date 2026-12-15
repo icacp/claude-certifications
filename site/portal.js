@@ -24,9 +24,48 @@
     return '<a class="' + (cls || "") + '" href="' + esc(href) + '" target="_blank" rel="noopener">' + esc(label) + "</a>";
   }
 
-  // Keep in sync with LAST_KEY in site/exam/exam.js.
+  // Keep in sync with STORE_KEY and LAST_KEY in site/exam/exam.js.
+  var STATE_PREFIX = "cc_exam_state:", LAST_PREFIX = "cc_exam_last:";
+
   function lastResult(exam) {
-    try { return JSON.parse(localStorage.getItem("cc_exam_last:" + exam.exam)); } catch (e) { return null; }
+    try { return JSON.parse(localStorage.getItem(LAST_PREFIX + exam.exam)); } catch (e) { return null; }
+  }
+
+  function savedState(exam) {
+    try { return JSON.parse(localStorage.getItem(STATE_PREFIX + exam.exam)); } catch (e) { return null; }
+  }
+
+  function inProgress(exam) {
+    var s = savedState(exam);
+    return s && s.started && !s.submitted ? s : null;
+  }
+
+  function hasProgress(exam) { return !!(inProgress(exam) || lastResult(exam)); }
+
+  function answeredCount(s) {
+    return Object.keys(s.answers || {}).filter(function (k) { return (s.answers[k] || []).length; }).length;
+  }
+
+  function fmtLeft(sec) {
+    sec = Math.max(0, Math.round(sec || 0));
+    var h = Math.floor(sec / 3600), m = Math.floor((sec % 3600) / 60);
+    return h ? h + "h " + m + "m" : m + "m";
+  }
+
+  function statusBadge(e) {
+    var s = inProgress(e);
+    if (s) {
+      return '<span class="badge progress">In progress · ' + answeredCount(s) + "/" + e.questions +
+        " · " + fmtLeft(s.remaining) + " left</span>";
+    }
+    return resultBadge(lastResult(e));
+  }
+
+  function resetExam(examId) {
+    try {
+      localStorage.removeItem(STATE_PREFIX + examId);
+      localStorage.removeItem(LAST_PREFIX + examId);
+    } catch (err) {}
   }
 
   function examUrl(exam) { return "site/exam/?exam=" + encodeURIComponent(exam.exam).replace("%2F", "/"); }
@@ -63,20 +102,28 @@
     var totalExams = C.certifications.reduce(function (n, c) { return n + examsOf(c).length; }, 0);
     var totalMocks = C.certifications.reduce(function (n, c) { return n + mocksOf(c).length; }, 0);
 
+    // In-progress exams first, then finished ones, most recent first.
     var attempts = [];
     C.certifications.forEach(function (c) {
       examsOf(c).forEach(function (e) {
-        var r = lastResult(e);
-        if (r) attempts.push({ c: c, e: e, r: r });
+        var s = inProgress(e), r = lastResult(e);
+        if (s) attempts.push({ c: c, e: e, live: true, when: s.updatedAt });
+        else if (r) attempts.push({ c: c, e: e, live: false, when: r.finishedAt });
       });
+    });
+    attempts.sort(function (a, b) {
+      return (b.live - a.live) || String(b.when || "").localeCompare(String(a.when || ""));
     });
 
     var progress = attempts.length
-      ? '<div class="section"><h2>Your progress</h2><div class="card progress-list">' +
+      ? '<div class="section"><div class="section-head"><h2>Your progress</h2>' +
+        '<button class="btn subtle small-btn reset-btn" data-reset-all>Reset all progress</button></div>' +
+        '<div class="card progress-list">' +
         attempts.map(function (a) {
           return '<div class="progress-row"><span><a href="' + esc(examUrl(a.e)) + '"><b>' + esc(a.e.name) + '</b></a> <span class="muted small">' +
-            esc(certTitle(a.c)) + " · " + new Date(a.r.finishedAt).toLocaleDateString() + "</span></span>" +
-            resultBadge(a.r) + "</div>";
+            esc(certTitle(a.c)) + (a.when ? " · " + new Date(a.when).toLocaleDateString() : "") + "</span></span>" +
+            '<span class="exam-row-right">' + statusBadge(a.e) +
+            '<button class="btn subtle small-btn reset-btn" data-reset="' + esc(a.e.exam) + '">Reset</button></span></div>';
         }).join("") +
         '<p class="small muted" style="margin:6px 0 0">Saved in this browser only.</p></div></div>'
       : "";
@@ -120,8 +167,9 @@
               return '<div class="exam-row"><div><b>' + esc(e.name) + "</b>" +
                 '<div class="muted small">' + esc(examDetail(e)) + " · by " + ext(e.source[1], e.source[0]) + "</div>" +
                 trustSummary(e) + "</div>" +
-                '<div class="exam-row-right">' + resultBadge(lastResult(e)) +
-                '<a class="btn primary small-btn" href="' + esc(examUrl(e)) + '">Start →</a></div></div>';
+                '<div class="exam-row-right">' + statusBadge(e) +
+                (hasProgress(e) ? '<button class="btn subtle small-btn reset-btn" data-reset="' + esc(e.exam) + '" title="Delete saved progress and last score">Reset</button>' : "<span></span>") +
+                '<a class="btn primary small-btn" href="' + esc(examUrl(e)) + '">' + (inProgress(e) ? "Resume →" : "Start →") + "</a></div></div>";
             }).join("") + "</div></div>";
         }).join("")
       : '<div class="card muted">No practice exams for this certification yet.</div>';
@@ -192,6 +240,23 @@
     window.scrollTo(0, 0);
   }
 
+  app.addEventListener("click", function (e) {
+    var one = e.target.closest("[data-reset]");
+    var all = e.target.closest("[data-reset-all]");
+    if (one) {
+      if (!confirm("Reset this exam? Its saved answers, timer and last score will be deleted.")) return;
+      resetExam(one.dataset.reset);
+    } else if (all) {
+      if (!confirm("Reset progress for every exam? All saved answers and scores will be deleted.")) return;
+      Object.values(INDEX).forEach(function (list) { list.forEach(function (x) { resetExam(x.exam); }); });
+    } else return;
+    var y = window.scrollY;
+    route();
+    window.scrollTo(0, y);
+  });
+
   window.addEventListener("hashchange", route);
+  // Coming back from an exam (browser back button) should show fresh progress.
+  window.addEventListener("pageshow", function (e) { if (e.persisted) route(); });
   route();
 })();

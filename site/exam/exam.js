@@ -107,7 +107,11 @@
       remaining: DATA.timeLimitSec,
       started: false,
       submitted: false,
-      result: null
+      result: null,
+      view: "intro",       // last screen shown: intro | quiz | results
+      reviewFilter: "all", // results review filter
+      scroll: {},          // view -> scrollY
+      updatedAt: null
     };
   }
 
@@ -122,20 +126,65 @@
   }
 
   function save() {
+    state.updatedAt = new Date().toISOString();
     try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  // Wipes this exam's saved progress and last result.
+  function resetExam() {
+    if (!confirm("Reset this exam? Your answers, flags, timer and last score for it will be deleted.")) return;
+    stopTicker();
+    try {
+      localStorage.removeItem(STORE_KEY);
+      localStorage.removeItem(LAST_KEY);
+    } catch (e) {}
+    state = freshState(state.mode);
+    renderIntro();
   }
 
   var state = load() || freshState();
 
   // ---------- views ----------
 
+  var VIEW_IDS = { intro: "introView", quiz: "quizView", results: "resultsView" };
+
+  // Shows a screen, remembers it, and restores that screen's saved scroll position.
   function show(view) {
-    ["introView", "quizView", "resultsView"].forEach(function (v) { $(v).hidden = v !== view; });
-    var inQuiz = view === "quizView";
+    Object.keys(VIEW_IDS).forEach(function (v) { $(VIEW_IDS[v]).hidden = v !== view; });
+    var inQuiz = view === "quiz";
     $("timer").hidden = !inQuiz;
     $("modeBadge").hidden = !inQuiz;
-    window.scrollTo(0, 0);
+    state.view = view;
+    save();
+    var y = (state.scroll && state.scroll[view]) || 0;
+    window.scrollTo(0, y);
+    requestAnimationFrame(function () { window.scrollTo(0, y); });
   }
+
+  // Save when the tab is hidden or closed, so nothing since the last tick is lost.
+  window.addEventListener("pagehide", save);
+  document.addEventListener("visibilitychange", function () { if (document.hidden) save(); });
+
+  // Reset from another tab (the portal's Reset buttons): drop this tab's copy instead of writing it back.
+  window.addEventListener("storage", function (e) {
+    if (e.key !== STORE_KEY && e.key !== null) return;
+    var stillSaved = null;
+    try { stillSaved = localStorage.getItem(STORE_KEY); } catch (err) {}
+    if (stillSaved) return;
+    stopTicker();
+    state = freshState(state.mode);
+    renderIntro();
+  });
+
+  var scrollTimer = null;
+  window.addEventListener("scroll", function () {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(function () {
+      state.scroll = state.scroll || {};
+      state.scroll[state.view] = Math.round(window.scrollY);
+      save();
+    }, 200);
+  }, { passive: true });
 
   function renderIntro() {
     $("introTitle").textContent = DATA.title;
@@ -150,8 +199,14 @@
 
     var inProgress = state.started && !state.submitted;
     $("resumeBtn").hidden = !inProgress;
+    $("resumeBtn").textContent = inProgress
+      ? "Resume (" + QS.filter(isAnswered).length + "/" + QS.length + " answered, " + fmtTime(state.remaining) + " left)"
+      : "Resume attempt";
     $("startBtn").textContent = inProgress ? "Start over" : "Start exam";
     $("resultsBtn").hidden = !(state.submitted && state.result);
+    var hasLast = false;
+    try { hasLast = !!localStorage.getItem(LAST_KEY); } catch (e) {}
+    $("resetBtn").hidden = !(state.started || state.result || hasLast);
 
     var radios = document.querySelectorAll('input[name="mode"]');
     radios.forEach(function (r) { r.checked = r.value === state.mode; });
@@ -162,7 +217,7 @@
       ? "Last attempt: " + last.scaled + "/1000 (" + last.correct + "/" + last.total + " correct, " +
         last.mode + " mode, " + new Date(last.finishedAt).toLocaleString() + ")"
       : "";
-    show("introView");
+    show("intro");
   }
 
   // ---------- quiz ----------
@@ -328,7 +383,7 @@
         submit(true);
         return;
       }
-      if (Math.floor(state.remaining) % 5 === 0) save();
+      save();
       renderTimer();
     }, 1000);
   }
@@ -351,7 +406,7 @@
   }
 
   function openQuiz() {
-    show("quizView");
+    show("quiz");
     renderQuestion();
     startTicker();
   }
@@ -400,12 +455,9 @@
 
   // ---------- results ----------
 
-  var reviewFilter = "all";
-
   function renderResults() {
     var r = state.result;
     if (!r) return renderIntro();
-    show("resultsView");
 
     var ring = $("scoreRing");
     ring.style.setProperty("--p", Math.round(r.pct * 100));
@@ -431,15 +483,18 @@
     }).join("");
 
     renderReview();
+    // Show after the review is built so the saved scroll position can be restored.
+    show("results");
   }
 
   function renderReview() {
+    var filter = state.reviewFilter || "all";
     document.querySelectorAll("#reviewFilters button").forEach(function (b) {
-      b.classList.toggle("active", b.dataset.filter === reviewFilter);
+      b.classList.toggle("active", b.dataset.filter === filter);
     });
     var items = QS.map(function (q, idx) { return { q: q, idx: idx }; }).filter(function (x) {
-      if (reviewFilter === "wrong") return !isCorrect(x.q);
-      if (reviewFilter === "flagged") return !!state.flags[x.q.id];
+      if (filter === "wrong") return !isCorrect(x.q);
+      if (filter === "flagged") return !!state.flags[x.q.id];
       return true;
     });
 
@@ -493,9 +548,13 @@
     renderIntro();
   });
 
+  document.querySelectorAll('[data-action="reset"]').forEach(function (b) {
+    b.addEventListener("click", resetExam);
+  });
+
   document.querySelectorAll('input[name="mode"]').forEach(function (r) {
     r.addEventListener("change", function () {
-      if (!state.started || state.submitted) { state.mode = r.value; }
+      if (!state.started || state.submitted) { state.mode = r.value; save(); }
     });
   });
 
@@ -512,7 +571,8 @@
   $("reviewFilters").addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
-    reviewFilter = b.dataset.filter;
+    state.reviewFilter = b.dataset.filter;
+    save();
     renderReview();
   });
 
@@ -541,6 +601,8 @@
     $("sourceCredit").hidden = false;
   }
 
-  if (state.submitted && state.result) renderResults();
+  // Reopen the screen the user was on last time.
+  if (state.view === "quiz" && state.started && !state.submitted) openQuiz();
+  else if (state.submitted && state.result && state.view !== "intro") renderResults();
   else renderIntro();
 })();

@@ -7,3 +7,4 @@
 * Each question gets a source label from `site/trust.js`: official (Anthropic guide samples), cited (links to Anthropic or MCP docs) or uncited. Don't call community questions "verified" unless their answers have actually been checked against the docs. Community exams need at least 70% cited questions; `npm run index` fails otherwise.
 * Never use real exam content or "dumps". Questions come from Anthropic's published samples, original community practice material, or are written from the exam guide and docs.
 * Keep the portal dependency-free: plain HTML/CSS/JS and Node built-ins only, so it also works as static files (e.g. GitHub Pages).
+* All tmp content used by agents can be placed in .cache/ since its a gitignored dir.

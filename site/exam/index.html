@@ -59,6 +59,7 @@
         <button id="startBtn" class="btn primary">Start exam</button>
         <button id="resumeBtn" class="btn" hidden>Resume attempt</button>
         <button id="resultsBtn" class="btn" hidden>View last results</button>
+        <button id="resetBtn" class="btn danger" data-action="reset" hidden>Reset exam</button>
       </div>
       <p id="lastAttempt" class="muted small"></p>
     </section>
@@ -98,6 +99,7 @@
           </div>
           <button id="submitBtn" class="btn primary block">Submit exam</button>
           <button id="quitBtn" class="btn block subtle">Back to start</button>
+          <button class="btn block subtle danger-text" data-action="reset">Reset exam</button>
         </aside>
       </div>
     </section>
@@ -112,6 +114,7 @@
           <div class="actions">
             <button id="retakeBtn" class="btn primary">New attempt</button>
             <button id="homeBtn" class="btn">Back to start</button>
+            <button class="btn danger" data-action="reset">Reset exam</button>
           </div>
         </div>
       </div>

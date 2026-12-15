@@ -3,3 +3,4 @@
 .nvim
 .playwright-mcp/
 .DS_Store
+.cache/
