@@ -1,0 +1,13 @@
+{
+  "name": "claude-certifications",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Unofficial preparation portal for Anthropic's Claude certifications",
+  "scripts": {
+    "start": "node server.js",
+    "index": "node scripts/build-index.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

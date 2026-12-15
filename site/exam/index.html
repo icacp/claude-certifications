@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Practice exam · Claude Certifications Prep</title>
+  <link rel="icon" href="../icons/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" href="../icons/favicon-32x32.png" sizes="32x32">
+  <link rel="apple-touch-icon" href="../icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="exam.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-title">
+      <a id="homeLink" class="home-link" href="../../" title="Back to the prep portal">← Portal</a>
+      <strong id="examTitle">Practice exam</strong>
+      <span id="examSubtitle" class="muted"></span>
+    </div>
+    <div class="topbar-right">
+      <span id="modeBadge" class="badge" hidden></span>
+      <span id="timer" class="timer" hidden>--:--</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Intro -->
+    <section id="introView" class="card">
+      <h1 id="introTitle"></h1>
+      <div class="stats">
+        <div><b id="statQuestions">70</b><span>Questions</span></div>
+        <div><b id="statTime">120 min</b><span>Time limit</span></div>
+        <div><b id="statPass">720 / 1000</b><span>Pass threshold</span></div>
+        <div><b id="statFormat">Mixed</b><span id="statFormatLabel">1 or more correct</span></div>
+      </div>
+      <p id="introNote" class="note"></p>
+      <div id="trustBox" class="trust-box"></div>
+
+      <h2>Choose a mode</h2>
+      <div class="modes">
+        <label class="mode">
+          <input type="radio" name="mode" value="study" checked>
+          <span><b>Study mode</b> Pick an answer, then press <em>Check answer</em> to see the explanation. The timer pauses while you read a checked question.</span>
+        </label>
+        <label class="mode">
+          <input type="radio" name="mode" value="exam">
+          <span><b>Exam mode</b> Timed practice with no feedback until you submit. The timer runs the whole time and the exam submits itself when it reaches zero.</span>
+        </label>
+      </div>
+
+      <ul class="rules">
+        <li>Most questions have one answer. Multiple-response questions say how many to select and score only when every pick is right.</li>
+        <li>Unanswered questions count as incorrect.</li>
+        <li>Score = 100 + 900 × (correct ÷ total). Threshold is 720.</li>
+        <li>Progress is saved in this browser. Shortcuts: A–E or 1–5 answer, ←/→ navigate, F flag, Enter check.</li>
+      </ul>
+
+      <div class="actions">
+        <button id="startBtn" class="btn primary">Start exam</button>
+        <button id="resumeBtn" class="btn" hidden>Resume attempt</button>
+        <button id="resultsBtn" class="btn" hidden>View last results</button>
+      </div>
+      <p id="lastAttempt" class="muted small"></p>
+    </section>
+
+    <!-- Question -->
+    <section id="quizView" hidden>
+      <div class="quiz-layout">
+        <div class="card question-card">
+          <div class="q-meta">
+            <span id="qCounter"></span>
+            <span id="qDomain" class="chip"></span>
+            <span id="qScenario" class="muted"></span>
+          </div>
+          <p id="qStem" class="stem"></p>
+          <p id="qMulti" class="multi" hidden></p>
+          <ol id="qOptions" class="options"></ol>
+          <div id="qFeedback" class="feedback" hidden></div>
+          <div class="q-actions">
+            <button id="prevBtn" class="btn">← Previous</button>
+            <button id="flagBtn" class="btn">⚑ Flag</button>
+            <button id="checkBtn" class="btn primary">Check answer</button>
+            <button id="nextBtn" class="btn">Next →</button>
+          </div>
+        </div>
+
+        <aside class="card palette-card">
+          <div class="palette-head">
+            <b>Questions</b>
+            <span id="answeredCount" class="muted small"></span>
+          </div>
+          <div id="palette" class="palette"></div>
+          <div class="legend small muted">
+            <span><i class="dot answered"></i>Answered</span>
+            <span><i class="dot flagged"></i>Flagged</span>
+            <span><i class="dot correct"></i>Correct</span>
+            <span><i class="dot wrong"></i>Wrong</span>
+          </div>
+          <button id="submitBtn" class="btn primary block">Submit exam</button>
+          <button id="quitBtn" class="btn block subtle">Back to start</button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Results -->
+    <section id="resultsView" hidden>
+      <div class="card results-head">
+        <div class="score-ring" id="scoreRing"><span id="scaledScore">0</span><small>scaled score</small></div>
+        <div>
+          <h1 id="resultTitle"></h1>
+          <p id="resultSummary"></p>
+          <div class="actions">
+            <button id="retakeBtn" class="btn primary">New attempt</button>
+            <button id="homeBtn" class="btn">Back to start</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>Performance by domain</h2>
+        <div id="domainBreakdown" class="domains"></div>
+      </div>
+
+      <div class="card">
+        <div class="review-head">
+          <h2>Review &amp; explanations</h2>
+          <div class="filters" id="reviewFilters">
+            <button class="btn small active" data-filter="all">All</button>
+            <button class="btn small" data-filter="wrong">Incorrect</button>
+            <button class="btn small" data-filter="flagged">Flagged</button>
+          </div>
+        </div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="muted small">
+    Unofficial practice material, not authorized or endorsed by Anthropic.
+    <span id="sourceCredit" hidden>Questions by <a id="sourceLink" href="#" target="_blank" rel="noopener"></a>.</span>
+  </footer>
+
+  <script src="../trust.js"></script>
+  <script>
+    // Loads exams/<certification>/<exam>.js named by ?exam=<certification>/<exam>, then starts the engine.
+    (function () {
+      var id = new URLSearchParams(location.search).get("exam") || "";
+      function fail(msg) {
+        document.getElementById("introView").innerHTML =
+          "<h1>Exam not found</h1><p>" + msg + '</p><p><a href="../../">Back to the portal</a></p>';
+      }
+      if (!/^[a-z0-9-]+\/[a-z0-9-]+$/.test(id)) return fail("No valid exam selected.");
+      var data = document.createElement("script");
+      data.src = "../../exams/" + id + ".js";
+      data.onerror = function () { fail("Could not load <code>exams/" + id + ".js</code>."); };
+      data.onload = function () {
+        var engine = document.createElement("script");
+        engine.src = "exam.js";
+        document.body.appendChild(engine);
+      };
+      document.body.appendChild(data);
+    })();
+  </script>
+</body>
+</html>

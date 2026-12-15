@@ -1,0 +1,976 @@
+// Claude Certified Architect – Foundations · CCA-F Practice mock 1
+// Source: Victor V. Souto (ccaf-practice), https://github.com/vsouto/ccaf-practice (unofficial practice material)
+window.EXAM_DATA = {
+  "id": "architect-foundations/vsouto-1",
+  "name": "CCA-F Practice mock 1",
+  "kind": "mock",
+  "title": "Claude Certified Architect – Foundations",
+  "subtitle": "CCA-F Practice mock 1 · 60 questions",
+  "timeLimitSec": 7200,
+  "passScaled": 720,
+  "note": "Unofficial CCAR-F practice by Victor V. Souto (ccaf-practice): 60 questions in 120 minutes, like the real exam, weighted by the exam guide's domains. 11 are multiple response: the question says how many answers to select, and it scores only when every pick is right.",
+  "domains": {
+    "1": "Agentic Architecture & Orchestration",
+    "2": "Tool Design & MCP Integration",
+    "3": "Claude Code Configuration & Workflows",
+    "4": "Prompt Engineering & Structured Output",
+    "5": "Context Management & Reliability"
+  },
+  "domainWeights": {
+    "1": 27,
+    "2": 18,
+    "3": 20,
+    "4": 20,
+    "5": 15
+  },
+  "source": {
+    "name": "Victor V. Souto (ccaf-practice)",
+    "url": "https://github.com/vsouto/ccaf-practice"
+  },
+  "questions": [
+    {
+      "id": "architect-foundations-vsouto-1-1",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 3,
+      "stem": "Your `/analyze-architecture` skill produces thousands of lines of exploration output that pollute the main conversation, crowding out the task you actually wanted help with. Which `SKILL.md` frontmatter option fixes this?",
+      "options": [
+        "`argument-hint`, so the skill asks what to analyze and limits its exploration to that scope",
+        "`context: fork`, which runs the skill in an isolated sub-agent context and returns only the results",
+        "`allowed-tools`, restricting the skill to read-only operations so it produces less output",
+        "paths, restricting the skill to architecture files so it explores a smaller part of the repo"
+      ],
+      "answer": 1,
+      "explanation": "`context: fork` exists for exactly this: verbose or exploratory skills run in their own isolated context, and the main session receives the distilled result rather than the full exploration transcript. Why not the others: `argument-hint` governs parameter prompting; `allowed-tools` governs which tools the skill may use — neither controls where output accumulates; paths is rules-file syntax, not skill frontmatter for isolation.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-2",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 3,
+      "stem": "The project's `CLAUDE.md` has grown to 2,000 lines covering testing, API conventions, deployment, and styling; sessions load it all regardless of task. What is the recommended reorganization?",
+      "options": [
+        "Delete the file and rely on the model's general knowledge of good practice, which covers most of these topics",
+        "Move everything to each developer's user-level `CLAUDE.md` so each session only loads what that person needs",
+        "Split it into topic files in `.claude/rules/` (e.g., `testing.md`, `api-conventions.md`), path-scoping those tied to specific files",
+        "Convert the entire file into a single slash command that developers run manually at the start of tasks when they need the standards"
+      ],
+      "answer": 2,
+      "explanation": "The `.claude/rules/` directory is the modular alternative to a monolithic `CLAUDE.md`: focused topic files, with YAML path scoping where rules should load only for matching files — less irrelevant context, easier maintenance. Why not the others: deleting the file abandons hard-won project conventions; moving it to user-level files unshares team configuration and guarantees divergence; a manual slash command makes always-relevant standards opt-in and forgettable.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-3",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 3,
+      "stem": "You have a personal `/scratch-notes` slash command you use constantly, but it reflects your own workflow and should not appear for teammates when they pull the repository. Where does the command file belong?",
+      "options": [
+        "In `.claude/commands/` in the repository, like all slash commands, so it is versioned alongside the code",
+        "In the root `CLAUDE.md` under a # Commands heading, which Claude Code parses into slash commands",
+        "In `~/.claude/commands/` in your home directory, where user-scoped commands live outside version control",
+        "In `.claude/rules/` with a paths glob matching your username, so only your sessions load it"
+      ],
+      "answer": 2,
+      "explanation": "Command scoping mirrors intent: `~/.claude/commands/` holds personal commands visible only to you, while `.claude/commands/` in the repo is shared with everyone via version control. A personal workflow tool belongs in the former. Why not the others: the repository's `.claude/commands/` publishes a personal tool to the whole team; `CLAUDE.md` is project context, not a command definition mechanism; `.claude/rules/` misuses path-scoped rules, which condition on edited file paths, not identity.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-4",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 1,
+      "stem": "Yesterday you ran a long investigation into a memory leak in a session you named `leak-hunt`. Today you want to continue exactly where that investigation left off. What do you run?",
+      "options": [
+        "`claude --continue-all`, which reopens every recent session and lets you pick the leak investigation",
+        "`claude --resume leak-hunt`, which reopens that named session with its full conversation context",
+        "`claude -p` “continue the leak investigation”, which picks up the most relevant prior session",
+        "A new session, pasting yesterday's terminal scrollback as the first message to restore context"
+      ],
+      "answer": 1,
+      "explanation": "Named session resumption is the mechanism for continuing specific prior work: `--resume <session-name>` restores that conversation's context so the investigation picks up where it stopped. Why not the others: `--continue-all` is not a real flag; `claude -p` starts a fresh non-interactive run with no memory of yesterday; pasting scrollback approximates resumption badly — unstructured scrollback is a poor substitute for the session's actual context.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-5",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 1,
+      "stem": "You want to resume last week's refactoring session, but since then the team has merged substantial changes across the files it analyzed, so most of its tool results now describe code that no longer exists. What is the reliable approach?",
+      "options": [
+        "Start a new session seeded with a structured summary of the prior conclusions rather than resuming the stale tool results",
+        "Resume the session as-is, since Claude Code automatically detects changed files and re-reads them before reasoning about them",
+        "Resume the session and increase `max_tokens` so the model has room to reconcile the old and new code",
+        "Avoid resuming sessions at all and always restart from zero exploration, re-reading every file from scratch"
+      ],
+      "answer": 0,
+      "explanation": "The resumption tradeoff: resume when prior context is mostly valid; start fresh with an injected summary when tool results have gone stale. Heavily changed files put this squarely in the second case — keep the conclusions, discard the outdated evidence. Why not the others: resuming as-is assumes an automatic re-verification that does not happen — stale results sit in context as if true; raising `max_tokens` spends tokens on a correctness problem; never resuming throws away a valid technique — for minor changes, resuming and informing the session which files changed works well.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-6",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 5,
+      "stem": "During multi-hour codebase exploration sessions, the agent starts answering from “typical patterns” instead of the specific classes it discovered earlier. Which TWO practices counteract this context degradation? (Select TWO.)",
+      "options": [
+        "Switch to a model with a larger context window and keep accumulating discovery output in the same session",
+        "Maintain a scratchpad file of key findings as they are discovered and have the agent reference it later",
+        "Repeat important questions twice in the same message so the model weighs them over older context",
+        "Remind the agent in each prompt to be more specific and avoid generic “typical patterns” answers",
+        "Delegate verbose investigation (e.g., “find all test files”) to subagents that return summaries to the main session"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explanation": "Both practices manage what occupies the context: a scratchpad persists precise findings outside the degrading conversation, and subagent delegation keeps verbose exploration out of the main window entirely, returning only distilled summaries. Why not the others: a larger context window postpones the same degradation at higher cost; repeating questions and asking for more specificity add more text to an already saturated context without removing any of the noise causing the problem.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-7",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 3,
+      "stem": "A new teammate's Claude Code sessions ignore the team's coding standards. You discover the standards live in your own `~/.claude/CLAUDE.md`. What is the correct fix, and how do you verify it?",
+      "options": [
+        "Move the standards into the project-level `CLAUDE.md` checked into the repo, and verify with `/memory` which memory files load",
+        "Email the teammate your `~/.claude/CLAUDE.md` to copy into their own home directory, then have them restart Claude Code",
+        "Have the teammate re-install Claude Code so it regenerates its configuration and re-reads the team's settings",
+        "Paste the standards at the start of each session until Claude Code learns them and applies them automatically"
+      ],
+      "answer": 0,
+      "explanation": "User-level configuration applies only to that user — it never travels via version control. Team standards belong at project level, and `/memory` is the diagnostic that shows exactly which memory files a session loaded. Why not the others: emailing the file distributes configuration by hand and drifts immediately; reinstalling software is the wrong fix for a file-location problem; pasting each session mistakes a persistent configuration issue for a per-session prompting task — and nothing “sticks” between sessions.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-8",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 3,
+      "stem": "You are writing a `/scaffold-component` skill that generates boilerplate files. You want a guarantee it can create files but can never run shell commands, no matter what its instructions are asked to do. How do you enforce this?",
+      "options": [
+        "State “never run `Bash`” prominently at the top of the `SKILL.md` instructions and repeat it at the end",
+        "Trust the skill's narrow, file-generation purpose to keep the model from ever reaching for `Bash`",
+        "Run the skill only in plan mode, so Claude has to describe file changes before any command runs",
+        "Set `allowed-tools` in the `SKILL.md` frontmatter to permit only the file-write tools it needs, excluding `Bash`"
+      ],
+      "answer": 3,
+      "explanation": "`allowed-tools` is the enforcement mechanism: frontmatter-declared tool restrictions bound what the skill can invoke during execution — a configuration guarantee rather than an instruction the model might not follow. Why not the others: an instruction in `SKILL.md` is prompt-level guidance with a non-zero failure rate; trusting the skill's purpose is hope; plan mode changes the execution workflow but is not a per-skill tool restriction.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-9",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 1,
+      "stem": "You have completed a thorough analysis of a module and now want to compare two competing refactoring strategies — developing each independently from that same analysis baseline without the explorations contaminating each other. Which capability fits?",
+      "options": [
+        "Run both strategies sequentially in the same session, asking Claude to forget the first before starting the second",
+        "Open two brand-new sessions and redo the module analysis in each so the strategies start fully isolated",
+        "Use `/compact` between the two strategies so the first exploration is compressed out of the way",
+        "Use `fork_session` to create independent branches from the shared analysis baseline, one strategy per branch"
+      ],
+      "answer": 3,
+      "explanation": "`fork_session` exists for divergent exploration: both branches inherit the completed analysis, then evolve independently — clean comparison without re-paying the analysis cost or cross-contaminating approaches. Why not the others: asking Claude to forget is impossible — context cannot be selectively forgotten on request; two fresh sessions pay for the expensive baseline twice; `/compact` compresses context within one session, it does not branch it.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-10",
+      "scenario": "Code Generation with Claude Code",
+      "domain": 5,
+      "stem": "Mid-way through an extended exploration session, context is filling with verbose discovery output and responses are noticeably degrading, but you are not ready to end the session. Which built-in command helps immediately?",
+      "options": [
+        "`/memory`, which clears the conversation history while keeping the loaded `CLAUDE.md` files",
+        "`/fork`, which splits the session in half and drops the older half of the context",
+        "`/compact`, which compacts the conversation to reduce context usage so the session can continue",
+        "`/rules`, which reloads the rule files and resets the context to its initial state"
+      ],
+      "answer": 2,
+      "explanation": "`/compact` is the in-session relief valve for exactly this situation: it compacts accumulated context — typically bloated with verbose discovery output — so an extended session can continue without degradation. Why not the others: `/memory` shows which memory files are loaded — diagnostic, not cleanup; `/fork` is not the mechanism (forking is for divergent branches, not compression); `/rules` does not address conversation bloat.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-11",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 3,
+      "stem": "Developers keep invoking your `/generate-fixture` skill bare, without the entity type and record count it needs, then get confused by the results. Which frontmatter option addresses this?",
+      "options": [
+        "`context: fork`, running the skill in an isolated subagent so the confusing output stays out of the main session",
+        "`allowed-tools`, restricting which tools the skill can touch so an underspecified run does less damage",
+        "A longer skill `description` explaining the entity type and record count parameters in detail",
+        "`argument-hint`, which prompts for the required parameters when the skill is invoked without arguments"
+      ],
+      "answer": 3,
+      "explanation": "`argument-hint` is the frontmatter mechanism for exactly this: skills that need parameters can prompt for them on bare invocation instead of running underspecified. Why not the others: `context: fork` isolates output, not input requirements; `allowed-tools` constrains tools, not arguments; a longer description documents the parameters for whoever reads docs — the invocation still runs bare.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-12",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 3,
+      "stem": "You must decide where two things live: (1) the team's universal coding standards that should shape every session, and (2) a multi-step release-notes workflow used a few times per month. What is the correct placement?",
+      "options": [
+        "Both as skills in `.claude/skills/`, invoked whenever developers remember the standards or release notes apply",
+        "Standards in the always-loaded `CLAUDE.md`; the release-notes workflow as an on-demand skill in `.claude/skills/`",
+        "Both in `CLAUDE.md`, so the standards and the full release workflow are loaded into every session",
+        "Standards as an on-demand skill in `.claude/skills/`; the release-notes workflow in the always-loaded `CLAUDE.md`"
+      ],
+      "answer": 1,
+      "explanation": "The dividing line: `CLAUDE.md` for universal, always-relevant standards; skills for on-demand, task-specific workflows. Each mechanism carries the load it was designed for. Why not the others: making both skills makes universal standards opt-in — they will be skipped; putting both in `CLAUDE.md` loads a monthly workflow into every session's context forever; standards-as-skill with the workflow in `CLAUDE.md` inverts both placements.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-13",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 3,
+      "stem": "Two tasks arrive: fixing an off-by-one bug in one function with a clear stack trace, and migrating the codebase's HTTP library — touching 45+ files with several viable approaches. How should plan mode and direct execution be assigned?",
+      "options": [
+        "Plan mode for both tasks, since planning first never hurts and keeps every change reviewable before edits",
+        "Direct execution for both tasks, since plan mode is meant for greenfield projects rather than existing code",
+        "Direct execution for the single-file bug fix; plan mode for the 45-file migration with several viable approaches",
+        "Plan mode for the bug fix, to trace the stack carefully; direct execution for the migration, since it is mostly mechanical"
+      ],
+      "answer": 2,
+      "explanation": "The assignment rule: direct execution for simple, well-scoped changes; plan mode where scale, architectural implications, or competing approaches make design-before-commitment valuable — like a 45-file migration. Why not the others: plan mode for both taxes a trivial fix with ceremony; direct execution for both invites costly rework by executing a large migration unplanned; plan-for-the-fix, execute-the-migration inverts the rule on both tasks.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-14",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 1,
+      "stem": "You are writing `AgentDefinition` configurations for the productivity system's subagents. Which TWO statements about subagents are accurate? (Select TWO.)",
+      "options": [
+        "Subagents automatically inherit the parent agent's full conversation history when the coordinator spawns them",
+        "Each subagent's `AgentDefinition` carries its own description, system prompt, and tool restrictions for its role",
+        "Subagents can be spawned without the `Task` tool as long as the coordinator's prompt describes each one clearly",
+        "Subagents don't share memory between invocations, so any context a subagent needs must be passed in its prompt",
+        "Subagent tool restrictions in `AgentDefinition` are advisory hints to the model and are not enforced at runtime"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "Two load-bearing facts: subagents are configured individually (description, system prompt, tool restrictions), and they are isolated — no inherited history, no memory across invocations, so context passing is always explicit. Why not the others: inherited history and `Task`-free spawning invert the isolation and spawning models — context never flows automatically, and `Task` is the spawning mechanism; advisory tool restrictions is false — tool restrictions are configuration, not suggestion.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-15",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 2,
+      "stem": "The team shares a GitHub MCP server that needs an auth token, and you also run a personal, experimental MCP server you don't want to impose on anyone. How should these be configured?",
+      "options": [
+        "Shared server in project `.mcp.json` with `${GITHUB_TOKEN}` expansion so no secret is committed; personal server in `~/.claude.json`",
+        "Both servers in project `.mcp.json`, with the token pasted in directly so teammates don't have to export any environment variables",
+        "Both servers in user-scoped `~/.claude.json` on each machine, with setup instructions for the shared one in the team wiki",
+        "The shared server declared in `CLAUDE.md` so teammates load it, and the personal one as a command in `.claude/commands/`"
+      ],
+      "answer": 0,
+      "explanation": "Scoping follows audience: project `.mcp.json` distributes team tooling via version control, with `${VAR}` expansion keeping credentials out of the repo; `~/.claude.json` holds personal and experimental servers that stay yours. Why not the others: pasting the token into `.mcp.json` commits a live secret to version control; keeping both in `~/.claude.json` makes shared infrastructure a manual wiki chore that drifts; `CLAUDE.md` and `.claude/commands/` put server configuration in files that don't configure servers.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-16",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 2,
+      "stem": "The agent attempts an `Edit` on a legacy file and fails: the anchor text it targeted appears in six places, so the unique-match requirement cannot be satisfied. What is the standard fallback?",
+      "options": [
+        "Delete five of the six duplicate occurrences so the anchor match becomes unique again",
+        "Retry the same `Edit` with identical anchor text until the tool resolves the ambiguity",
+        "Switch to `Bash` and modify the file in place with a `sed` substitution on the anchor",
+        "Use `Read` to load the full file, then `Write` the complete modified content back"
+      ],
+      "answer": 3,
+      "explanation": "`Edit` depends on unique text matching; when a file's repetitive structure defeats that, `Read` + `Write` performs the modification reliably on the whole file. It is the documented fallback for exactly this failure. Why not the others: deleting occurrences mutilates code to satisfy the tool; retrying the same `Edit` retries a deterministic failure — the sixfold match will not resolve itself; falling back to `sed` swaps a controlled file operation for fragile stream editing.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-17",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 2,
+      "stem": "The agent must (a) locate every file matching the test naming convention anywhere in the repo, and (b) find every place the string “`PaymentDeclinedError`” appears in code. Which TWO tool selections are correct? (Select TWO.)",
+      "options": [
+        "`Glob` with a pattern like `**/*.test.tsx` to find the test files by path and name",
+        "`Grep` with a filename pattern like `*.test.tsx` to find the test files across the repo",
+        "`Grep` for “`PaymentDeclinedError`” to search file contents for every occurrence of the string",
+        "`Glob` for “`PaymentDeclinedError`” so the pattern is matched across file contents in the repo",
+        "`Bash` running `cat` on every file and piping the output through manual inspection for both tasks"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "The division of labor is clean: `Glob` matches file paths against patterns (names, extensions, directories); `Grep` searches file contents for patterns (identifiers, error strings, imports). Each task maps to exactly one of them. Why not the others: `Grep` for file names and `Glob` for file contents swap the tools into each other's territory; the `cat`-everything `Bash` pipeline abandons both purpose-built tools for a brute-force pipeline that floods context.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-18",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 1,
+      "stem": "You are choosing decomposition strategies for two workflows: a code review that always checks the same five aspects, and a production-incident investigation whose next step depends on what each finding reveals. Which pairing is right?",
+      "options": [
+        "Dynamic adaptive decomposition for both workflows, since flexibility handles surprises in either one",
+        "Prompt chaining for both workflows, since a fixed sequence of steps is easier to test and reproduce",
+        "Prompt chaining (fixed sequential passes) for the five-aspect review; dynamic adaptive decomposition for the investigation",
+        "Dynamic decomposition for the review, so each aspect can adapt; prompt chaining for the investigation, to keep it auditable"
+      ],
+      "answer": 2,
+      "explanation": "The selection rule: fixed sequential pipelines for predictable multi-aspect work, adaptive decomposition where the path emerges from intermediate findings. Each workflow gets the structure its uncertainty profile demands. Why not the others: dynamic decomposition for both pays adaptivity overhead on a task with no uncertainty; chaining both forces an investigation to follow steps written before the evidence existed; the swapped pairing assigns each strategy to the workflow that defeats it.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-19",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 2,
+      "stem": "Asked how the billing module works, the agent Reads dozens of files upfront and exhausts its context before answering. What is the correct exploration strategy for building codebase understanding?",
+      "options": [
+        "`Read` every file in alphabetical order so nothing is missed, stopping only when the context limit is finally reached",
+        "`Grep` for entry points like key functions and error strings, then `Read` selectively to trace flows from them",
+        "Ask the developer to explain the module instead, and report their answer back as the agent's findings",
+        "`Read` only the README and design docs, then reason about the billing flow from the documentation alone"
+      ],
+      "answer": 1,
+      "explanation": "Incremental exploration is the pattern: search first to find where the relevant code lives, then read narrowly along the traced paths. Context is spent on the files that matter rather than on everything alphabetically prior to them. Why not the others: alphabetical reading spends the budget by filename accident; asking the developer outsources the agent's job to its user; README-only reasoning trusts documentation to describe code accurately — in a legacy system, a famous last assumption.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-20",
+      "scenario": "Developer Productivity with Claude",
+      "domain": 1,
+      "stem": "The task is open-ended: “add comprehensive tests to this legacy codebase.” Nobody knows yet where the risk concentrates or what depends on what. Which decomposition approach fits?",
+      "options": [
+        "Map the structure and high-impact areas first, then build a prioritized plan that adapts as dependencies surface",
+        "Write tests file-by-file in directory order until every module has coverage, keeping the process predictable and auditable",
+        "Generate the entire test suite in a single maximal request so the model sees all of the code at once",
+        "Test only code modified in the last month, since recent changes are where regressions usually concentrate"
+      ],
+      "answer": 0,
+      "explanation": "Open-ended tasks call for adaptive decomposition: understand the terrain, prioritize by impact, and let the plan evolve with what each step reveals — the opposite of a fixed pipeline chosen before anything is known. Why not the others: directory-order testing spends effort by listing order rather than risk; a single maximal request asks one pass to do what requires discovery; last-month-only testing uses recency as a proxy for importance — legacy risk often lives in old, untouched code.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-21",
+      "scenario": "Structured Data Extraction",
+      "domain": 5,
+      "stem": "Reviewer capacity covers only a fraction of extractions, so review attention must be routed where errors are likeliest. Which TWO practices form a sound routing design? (Select TWO.)",
+      "options": [
+        "Trust the model's raw self-reported confidence scores directly, routing anything under 0.8 to human review",
+        "Have the model output field-level confidence scores, then calibrate review thresholds on a labeled validation set",
+        "Review a fixed 1% of extractions chosen by submission order, so every reviewer sees a steady, predictable workload",
+        "Route low-calibrated-confidence extractions and ambiguous or contradictory source documents to human review",
+        "Review only documents longer than ten pages, since long documents give the model more room to make errors"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "Calibration then routing: field-level confidence scores become meaningful once thresholds are tuned on labeled data, and review capacity flows to the calibrated-low-confidence and ambiguous-source cases where errors actually cluster. Why not the others: raw self-reported confidence is the known-unreliable version of the right signal; submission-order and page-count sampling route by arrival order and page count, neither of which correlates with error risk.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-22",
+      "scenario": "Structured Data Extraction",
+      "domain": 4,
+      "stem": "You have several extraction tools — one per document type — and incoming documents of unknown type. The model must always produce a structured extraction, choosing the appropriate schema itself, and never reply with conversational text. Which `tool_choice` setting is correct?",
+      "options": [
+        "`tool_choice`: “any” — the model must call some tool but chooses which extraction schema fits the document",
+        "`tool_choice`: “auto” — the model decides whether to call a tool, picking the best schema for each document",
+        "`tool_choice` forced to one named tool, applied to every document so the output shape is always identical",
+        "Omit `tool_choice` entirely, since the default already requires a tool call whenever tools are provided"
+      ],
+      "answer": 0,
+      "explanation": "The three modes map to intent: “any” compels a tool call while preserving the model's choice among schemas — exactly right for unknown document types that must always yield structured output. Why not the others: “auto” (and omitting `tool_choice`, which defaults to it) permits conversational text instead of a tool call; forcing one named tool welds every document to one schema when types vary.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-23",
+      "scenario": "Structured Data Extraction",
+      "domain": 4,
+      "stem": "An overnight batch of 10,000 documents completes with 200 failures: most are oversized documents that blew past context limits, plus some transient errors. What is the correct failure-handling workflow?",
+      "options": [
+        "Identify the failed requests by `custom_id` and resubmit only those, chunking the oversized documents first",
+        "Resubmit the entire 10,000-document batch and keep whichever result arrives first for each document",
+        "Discard the 200 failures as an acceptable 2% loss rate, which is within normal tolerance for overnight batch jobs",
+        "Switch the 200 failures to the synchronous API unchanged, where per-request context limits don't apply"
+      ],
+      "answer": 0,
+      "explanation": "`custom_id` exists for exactly this: correlate failures to their source documents, fix what caused each failure (chunk the oversized ones), and resubmit only the fixed subset — paying again for 200 documents, not 10,000. Why not the others: resubmitting the whole batch reprocesses 9,800 successes to retry 200 failures; discarding the failures silently drops 2% of the corpus; switching them unchanged to the synchronous API misunderstands context limits, which belong to the model, not the API path — unchunked oversized documents fail synchronously too.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-24",
+      "scenario": "Structured Data Extraction",
+      "domain": 5,
+      "stem": "Your extraction system reports 97% aggregate accuracy, and leadership wants to cut human review of high-confidence extractions. Which TWO practices must precede that decision? (Select TWO.)",
+      "options": [
+        "Segment accuracy by document type and field, since aggregate metrics can mask systematic failures on specific types",
+        "Accept the 97% aggregate as sufficient evidence on its own, since it is measured over the full production volume of documents",
+        "Implement stratified random sampling of high-confidence extractions to keep measuring error rates and novel patterns",
+        "Stop measuring accuracy once review is reduced, reinvesting the savings in faster extraction throughput",
+        "Review only the extractions the model itself flags as uncertain, sending everything else straight through"
+      ],
+      "answer": [
+        0,
+        2
+      ],
+      "explanation": "Two safeguards make automation defensible: segmentation proves the average isn't hiding a failing document type or field, and stratified sampling of the “safe” population keeps measuring after the humans step back — catching drift and novel errors. Why not the others: accepting the aggregate trusts exactly the number that masks segment failures; stopping measurement removes the instrumentation precisely when risk increases; reviewing only self-flagged extractions trusts self-flagged uncertainty, which misses the errors the model is confidently wrong about.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-25",
+      "scenario": "Structured Data Extraction",
+      "domain": 4,
+      "stem": "Since adopting tool use, extractions are always syntactically valid — yet invoices arrive where line items don't sum to the stated total, and values occasionally land in the wrong fields. What should you understand and do?",
+      "options": [
+        "Schema compliance was falsely advertised for tool use; file a bug report with the failing invoices as reproduction cases",
+        "Schemas fix syntax, not semantics — extract `calculated_total` beside `stated_total` and flag mismatches via `conflict_detected`",
+        "Make every field an unconstrained string so no value can violate a type and nothing gets flagged as wrong",
+        "Re-run each extraction with the same prompt until the line items happen to sum to the stated total"
+      ],
+      "answer": 1,
+      "explanation": "The boundary of the guarantee: tool use ensures structure, not truth. Semantic errors — sums that don't reconcile, transposed fields — need a semantic validation layer, with self-check fields like `calculated_total` making discrepancies machine-visible. Why not the others: filing a bug misunderstands what was promised: shape, not semantics; unconstrained strings destroy the structure that downstream systems depend on; re-running until the numbers sum retries until errors align by chance rather than detecting them.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-26",
+      "scenario": "Structured Data Extraction",
+      "domain": 2,
+      "stem": "A single `analyze_document` tool handles extraction, summarization, and claim verification, chosen by a mode parameter. The agent regularly picks the wrong mode and results are inconsistent. What is the recommended redesign?",
+      "options": [
+        "Add a fourth “auto” mode that inspects the request and automatically detects which mode to apply",
+        "Document each mode more thoroughly inside the single tool description, with worked examples of when to use each one",
+        "Reduce to two modes by merging extraction into summarization, so the agent has fewer choices to get wrong per call",
+        "Split it into purpose-specific tools — `extract_data_points`, `summarize_content`, `verify_claim_against_source`"
+      ],
+      "answer": 3,
+      "explanation": "Purpose-specific tools turn a hidden mode decision into a visible selection decision — the thing tool descriptions are good at guiding. Each tool's contract is explicit, and misrouting drops accordingly. Why not the others: an auto-detect mode buries the selection problem one layer deeper; fuller documentation improves documentation of a structure that remains ambiguous; merging modes reduces options while keeping the overloaded design.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-27",
+      "scenario": "Structured Data Extraction",
+      "domain": 4,
+      "stem": "Your invoice schema marks `vendor_tax_id` as required. On invoices that genuinely lack a tax ID, the model fabricates plausible-looking values to satisfy the schema. What is the schema-level fix?",
+      "options": [
+        "Add a prompt instruction stating “never fabricate tax IDs” directly beside the schema definition",
+        "Post-validate tax IDs against a checksum algorithm and discard any extraction whose value fails the check",
+        "Lower the sampling temperature so the model is less creative and stops inventing tax ID values",
+        "Make the field optional/nullable so the model can return null when the tax ID is absent from the source"
+      ],
+      "answer": 3,
+      "explanation": "Required fields on possibly-absent information force fabrication — the schema leaves no honest answer. Nullable/optional fields give the model a legitimate way to say “not present,” which is the designed prevention for this failure. Why not the others: a “never fabricate” instruction pits an instruction against a structural requirement that demands a value; checksum validation catches well-formed fabrications only by luck; lower temperature makes invented values more conservative-looking, not less invented.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-28",
+      "scenario": "Structured Data Extraction",
+      "domain": 4,
+      "stem": "Your current pipeline asks Claude to “respond with JSON” in plain text; downstream parsing breaks on markdown fences, trailing commentary, and occasional malformed syntax. What is the most reliable structural fix?",
+      "options": [
+        "Strengthen the prompt to “respond ONLY with valid JSON, no exceptions” and repeat that rule at the end of the user message",
+        "Post-process the text with regexes that strip markdown fences and trailing commentary, then repair the syntax",
+        "Define the extraction as a tool whose input schema is your JSON schema, and read the data from the `tool_use` block",
+        "Switch to XML output, which models format more carefully and which tolerant parsers can recover from"
+      ],
+      "answer": 2,
+      "explanation": "Tool use with JSON schemas is the reliability mechanism for structured output: the model's extraction arrives as schema-conformant tool input, not as prose that happens to contain JSON — syntax errors are eliminated by construction. Why not the others: a stronger prompt improves the odds within a fundamentally text-shaped channel; regex post-processing patches symptoms with fragile repairs; XML output relocates the same free-text problem to a different syntax.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-29",
+      "scenario": "Structured Data Extraction",
+      "domain": 2,
+      "stem": "When your MCP extraction tool hits a parsing failure, it returns the message “Error: could not parse document” as an ordinary successful text result. The agent then treats that sentence as document content. What is the correct MCP pattern?",
+      "options": [
+        "Prefix the error text with “SYSTEM ERROR:” in capitals so the agent notices it is not genuine document content",
+        "Return the failure with the MCP `isError` flag set, so the agent recognizes a tool failure rather than data",
+        "Return an empty string on failure, so no misleading error prose ever reaches the agent as content",
+        "Throw an unhandled exception and let the connection drop, so the client restarts the server cleanly"
+      ],
+      "answer": 1,
+      "explanation": "`isError` is MCP's channel for communicating tool failure: it makes the error a machine-recognizable condition the agent can reason about, rather than text masquerading as a successful result. Why not the others: the “SYSTEM ERROR:” prefix still relies on the model inferring failure from prose conventions; an empty string replaces a mislabeled failure with a silent one; an unhandled exception turns a recoverable tool error into a transport-level breakdown.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-30",
+      "scenario": "Structured Data Extraction",
+      "domain": 4,
+      "stem": "An extraction fails Pydantic validation with two specific field errors. You will retry. What should the retry request contain — and when would you skip retrying altogether?",
+      "options": [
+        "Just the instruction “try again more carefully” to save tokens; skip retrying only when the API returns a rate-limit error",
+        "Only the validation errors, to keep the retry cheap; never skip — retry at least five times before giving up on a document",
+        "The document, the failed extraction, and the specific errors; skip retrying when the info is simply absent from the source",
+        "A different document of the same type, to give the model a fresh start; skip retrying once the batch is past its deadline"
+      ],
+      "answer": 2,
+      "explanation": "Retry-with-error-feedback works because the model sees what it produced, what was wrong, and the source to correct against. And the boundary matters: format and structural errors are retryable; information absent from the document is not. Why not the others: “try again more carefully” retries blind — the model can't fix errors it isn't shown; errors-only retries remove the document and extraction the correction must reference; swapping in a different document abandons the failed extraction rather than repairing it.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-31",
+      "scenario": "Multi-Agent Research System",
+      "domain": 5,
+      "stem": "You are designing how the web search subagent behaves when its searches fail or return nothing. Which TWO behaviors are correct? (Select TWO.)",
+      "options": [
+        "On any search failure, immediately terminate the entire research workflow so no incomplete report is produced",
+        "Retry transient failures like timeouts locally, escalating unresolved errors with what was attempted and any partial results",
+        "Return empty results marked as success whenever a search fails, keeping the downstream pipeline moving without interruption",
+        "Report every problem as a generic “search unavailable” status so the coordinator handles all failures uniformly",
+        "Distinguish access failures (timeouts, service errors) from valid empty results where the query simply had no matches"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explanation": "Resilient error propagation is layered and honest: handle locally what is locally fixable, escalate the rest with context the coordinator can act on, and never conflate “the search broke” with “the search found nothing.” Why not the others: terminating on any failure makes a single error fatal when partial-result strategies exist; empty results marked as success are silent suppression — failure dressed as fact; a generic “search unavailable” status hides the very context that recovery decisions need.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-32",
+      "scenario": "Multi-Agent Research System",
+      "domain": 5,
+      "stem": "Two credible sources report different figures for the same market's size, and one subagent's summary simply picked the larger number. Which TWO practices produce correct handling of conflicting source data? (Select TWO.)",
+      "options": [
+        "Annotate the conflict — both values with source attribution — and let the coordinator reconcile it instead of picking one",
+        "Average the two figures into a single compromise value and note that the sources varied slightly",
+        "Always adopt the more recent source and discard the other, since newer market data supersedes older data",
+        "Require publication or data-collection dates in structured outputs so temporal differences aren't read as conflicts",
+        "Exclude both sources from the report to avoid taking sides, and search again for a third independent tiebreaker source"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "Conflicts are information: preserve both values with attribution and surface the disagreement for deliberate reconciliation — and carry dates in structured output, since “conflicting” figures often just measure different moments. Why not the others: averaging invents a number no source reported; always adopting the newer source automates a reconciliation that needs judgment — recency is context, not an override rule; excluding both deletes two credible sources because they disagree.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-33",
+      "scenario": "Multi-Agent Research System",
+      "domain": 2,
+      "stem": "Subagents burn many tool calls just discovering what data exists — listing available document collections, probing for issue summaries, checking what schemas are present — before real work begins. Which MCP capability reduces this?",
+      "options": [
+        "Expose content catalogs (document hierarchies, issue summaries, schema listings) as MCP resources agents can read",
+        "Increase the tool-call budget for each subagent so the exploratory discovery calls become affordable",
+        "Hard-code the current data inventory into every subagent's system prompt so the exploratory discovery calls are never needed",
+        "Remove discovery tools so agents skip exploration and work directly from the task description alone"
+      ],
+      "answer": 0,
+      "explanation": "MCP resources exist for exactly this: exposing catalogs of available content so agents start informed. Discovery becomes a lookup instead of a spelunking expedition of exploratory calls. Why not the others: a bigger tool-call budget pays for the inefficiency rather than removing it; a hard-coded inventory goes stale the moment the data changes; removing discovery trades wasted calls for ignorance.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-34",
+      "scenario": "Multi-Agent Research System",
+      "domain": 1,
+      "stem": "Your coordinator's system prompt tells it to delegate research to subagents, but at runtime it never spawns any — it attempts all the research itself. Its configuration restricts it to research-planning tools. What is the most likely cause?",
+      "options": [
+        "The coordinator's model tier is too small to understand delegation, so it falls back to doing the work itself",
+        "Subagents must be started manually and registered before the coordinator runs, or it cannot find them",
+        "The system prompt needs the word “delegate” in capital letters to override the model's default behavior",
+        "The coordinator's `allowedTools` does not include “`Task`”, the tool through which subagents are spawned"
+      ],
+      "answer": 3,
+      "explanation": "Subagent spawning happens through the `Task` tool. A coordinator whose `allowedTools` omits “`Task`” has no mechanism to delegate, no matter how clearly its prompt describes the intention — capability configuration trumps instruction. Why not the others: blaming model tier or prompt emphasis looks for the failure in comprehension when the tool inventory makes delegation impossible; manual startup describes a model that does not exist — subagents are spawned on demand.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-35",
+      "scenario": "Multi-Agent Research System",
+      "domain": 5,
+      "stem": "Final reports state findings but cite nothing. Investigation shows each summarization step compresses source attribution away, so by synthesis time nobody knows which claim came from where. What is the structural fix?",
+      "options": [
+        "Have the report generator add plausible citations at the end, matched to claims by topic similarity",
+        "Instruct the synthesis agent to append “sources available on request” and keep the raw search logs",
+        "Require subagents to output structured claim-source mappings (claim, excerpt, source) that every downstream agent preserves",
+        "Reduce the number of summarization steps to one, merging all subagent outputs at once, so less attribution is lost along the way"
+      ],
+      "answer": 2,
+      "explanation": "Provenance survives only if it is structural: claim-source mappings travel as data through every hop, so synthesis merges attributed claims instead of anonymous assertions. Attribution is preserved, never reconstructed. Why not the others: adding plausible citations invents them — worse than none in a research product; “sources available on request” advertises attribution the system no longer possesses; cutting to one summarization step reduces compression events but the remaining one still strips attribution.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-36",
+      "scenario": "Multi-Agent Research System",
+      "domain": 1,
+      "stem": "Your coordinator gives subagents rigid step-by-step procedures (“run these exact five queries in this order”). Subagents fail whenever a topic doesn't fit the script. How should coordinator prompts be designed instead?",
+      "options": [
+        "Make the procedures longer, explicitly covering more contingencies and the topics that broke the scripts",
+        "Remove all instructions and let each subagent infer its task from the topic name and its own tool list",
+        "Specify research goals and quality criteria — what a complete answer looks like — and let the subagent adapt its approach",
+        "Have subagents pause and ask the human operator for the next steps whenever the scripted procedure does not fit the topic"
+      ],
+      "answer": 2,
+      "explanation": "Goal-and-criteria prompts preserve subagent adaptability: the coordinator defines success, the subagent chooses the path — which is why the agent (not a fixed script) is there at all. Why not the others: longer procedures are an arms race against topic variety that scripts always lose; removing all instructions removes the goal along with the script; asking a human operator reintroduces a human into a loop designed to run autonomously.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-37",
+      "scenario": "Multi-Agent Research System",
+      "domain": 1,
+      "stem": "The coordinator currently invokes the web search subagent, waits for completion, then invokes the document analysis subagent — doubling research latency even though the two tasks are independent. How do you run them in parallel?",
+      "options": [
+        "Have the coordinator emit both `Task` tool calls in a single response, which spawns the subagents in parallel",
+        "Add an instruction to each subagent's system prompt telling it to work faster and return results sooner",
+        "Run two copies of the entire multi-agent system, one per subagent, and merge their databases afterward",
+        "Accept the latency, since subagents in the Agent SDK always run sequentially within a single coordinator"
+      ],
+      "answer": 0,
+      "explanation": "Parallel spawning is achieved by emitting multiple `Task` tool calls in one coordinator response rather than across separate turns — independent workstreams then execute concurrently. Why not the others: telling subagents to work faster changes nothing about scheduling; running two system copies is massive infrastructure duplication for a one-line orchestration fix; claiming sequential-only execution is false — parallel `Task` calls are a documented pattern.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-38",
+      "scenario": "Multi-Agent Research System",
+      "domain": 1,
+      "stem": "The web search subagent gathers excellent findings, but the synthesis subagent's reports are generic and reference none of them. The coordinator invokes synthesis with the prompt “Synthesize the research findings.” What is wrong?",
+      "options": [
+        "The synthesis agent's model needs extended thinking enabled so it can reason more deeply about the findings",
+        "Subagents do not inherit the coordinator's history — the coordinator must pass the actual findings in the synthesis prompt",
+        "The synthesis agent needs its own web search tools so it can gather the findings it is meant to synthesize",
+        "The prompt is too terse — adding “please” and a target report length would make the synthesis agent's report more specific and detailed"
+      ],
+      "answer": 1,
+      "explanation": "Subagent context isolation is the rule: each subagent sees only what its prompt contains. “The research findings” refers to material the synthesis agent has never seen — the coordinator must pass the findings explicitly. Why not the others: extended thinking adds reasoning capacity over an empty input; giving synthesis its own search tools duplicates the search agent's role instead of fixing the handoff; politeness or prompt wording is not the missing ingredient — data is.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-39",
+      "scenario": "Multi-Agent Research System",
+      "domain": 1,
+      "stem": "Completed reports are coherent but shallow on some subtopics. You want the system to notice and repair its own coverage gaps before finalizing. Which orchestration pattern achieves this?",
+      "options": [
+        "Accept the first synthesis as final to control costs, and flag thin subtopics in a known-limitations note",
+        "Iterative refinement: the coordinator spots coverage gaps, re-delegates targeted queries, and re-synthesizes until coverage suffices",
+        "Ask the report generation agent to pad thin sections with its own general knowledge so every subtopic reaches a similar depth",
+        "Run every subagent exactly twice regardless of output quality and keep whichever pass produced more content"
+      ],
+      "answer": 1,
+      "explanation": "Iterative refinement closes the quality loop: evaluate coverage, dispatch targeted follow-up research where gaps exist, re-synthesize — repeating until the report meets criteria rather than hoping the first pass suffices. Why not the others: accepting the first synthesis ships the known defect; padding with general knowledge fills gaps with uncited generalities — the opposite of a cited research product; running every subagent twice doubles cost blindly with no gap-detection to aim the second pass.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-40",
+      "scenario": "Multi-Agent Research System",
+      "domain": 2,
+      "stem": "Every subagent currently receives the full 18-tool catalog. Logs show the synthesis agent attempting web searches and the search agent trying document parsing — with frequent wrong-tool selections everywhere. What is the correct redesign?",
+      "options": [
+        "Add a nineteenth routing tool that each agent calls first to learn which of the 18 tools to use",
+        "Alphabetize and group the tool list by category so each agent can scan it and select more easily",
+        "Write longer system prompts warning each agent about the specific tools it should ignore",
+        "Scope each subagent's tool set to its role — a handful of relevant tools each — so selection stays reliable"
+      ],
+      "answer": 3,
+      "explanation": "Tool distribution is an architectural control: agents choose more reliably among 4–5 role-relevant tools than among 18, and tools outside an agent's specialization are misused precisely because they are available. Why not the others: a routing tool adds selection complexity to solve selection complexity; alphabetizing changes ordering, not decision difficulty; warning prompts ask instructions to fight an inventory problem configuration should fix.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-41",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 5,
+      "stem": "In long multi-issue sessions, the agent's later responses misquote refund amounts and order numbers because earlier details were condensed into vague summaries, while each `lookup_order` result dumps 40+ fields into context. Which TWO changes address this? (Select TWO.)",
+      "options": [
+        "Extract transactional facts — amounts, dates, order numbers, statuses — into a persistent case-facts block included in each prompt",
+        "Increase `max_tokens` so responses have room to restate the full refund amounts and order numbers",
+        "Summarize the history even more aggressively so there is room left for the verbose tool results",
+        "Trim each tool result to only the fields relevant to the current issue before it enters context",
+        "Ask the customer to repeat key order numbers and amounts periodically so they stay fresh in context"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "The paired fix: protect precise transactional facts from lossy summarization by persisting them in a dedicated block, and stop the bloat at its source by trimming verbose tool outputs to relevant fields before they accumulate. Why not the others: raising `max_tokens` controls output length, not context quality; more aggressive summarization intensifies the exact failure mode — numbers dissolving into vagueness; asking the customer to repeat numbers outsources the system's memory problem to the customer.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-42",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 2,
+      "stem": "When `process_refund` fails for any reason, it currently returns the string “Operation failed.” The agent responds by retrying policy-blocked refunds and giving up on temporary outages — the opposite of correct. What is the fix?",
+      "options": [
+        "Instruct the agent in the system prompt to retry every failed refund exactly twice, with a short backoff, before telling the customer it failed",
+        "Remove failure responses from the tool entirely so the agent never sees errors and cannot react to them wrongly",
+        "Have the agent apologize to the customer and offer a goodwill credit whenever any tool error occurs, regardless of its cause",
+        "Return structured errors: an `errorCategory` (transient / validation / business / permission), an `isRetryable` flag, and a message"
+      ],
+      "answer": 3,
+      "explanation": "Uniform error strings deny the agent the information recovery decisions require. Structured metadata — category, retryability, description — lets it retry transient failures, explain business refusals, and stop wasting attempts on non-retryable errors. Why not the others: a fixed retry count hard-codes one recovery strategy for error types that need different ones; removing failure responses removes the signal instead of enriching it; apologizing treats communication as a substitute for correct recovery logic.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-43",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 2,
+      "stem": "A refund request violates the returns window policy. The tool rejects it. Which error response enables the agent to handle this correctly with the customer?",
+      "options": [
+        "`errorCategory`: “business”, `retriable: false`, plus a customer-friendly explanation of the returns policy",
+        "`errorCategory`: “transient”, `retriable: true`, so the agent retries later in case the policy window is recalculated",
+        "An empty result marked as success, so the conversation stays positive and the customer is not shown a refusal",
+        "The full stack trace and raw exception message, so the agent has maximum detail to work from"
+      ],
+      "answer": 0,
+      "explanation": "Policy violations are business errors: non-retryable by definition, and best paired with an explanation the agent can relay. The `retriable: false` flag prevents wasted attempts; the friendly description powers the customer conversation. Why not the others: labeling it transient mislabels a deterministic refusal as temporary, guaranteeing futile retries; an empty success is silent error suppression — an anti-pattern that turns failure into misinformation; a stack trace exposes internals the agent cannot use and should not repeat.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-44",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 2,
+      "stem": "The agent frequently confuses `get_customer` and `lookup_order`; both currently carry one-line descriptions. Which TWO description changes most directly fix the misrouting? (Select TWO.)",
+      "options": [
+        "Make both descriptions shorter and more generic so there is less overlapping wording for the model to confuse",
+        "Document each tool's expected input formats and add example queries that each tool should handle",
+        "Prefix both descriptions with “IMPORTANT:” so the model weighs them more heavily during tool selection",
+        "Add boundary language, e.g. “use `lookup_order` when an order number is present; `get_customer` to verify identity before account operations”",
+        "Rely on the tool names alone, since names are what the model reads first when matching a request to a tool"
+      ],
+      "answer": [
+        1,
+        3
+      ],
+      "explanation": "Descriptions are the primary selection mechanism. Input formats plus example queries show each tool's territory; explicit boundary language resolves precisely the overlap causing the misrouting. Why not the others: shortening removes information from tools that already have too little; an “IMPORTANT:” prefix adds emphasis without discrimination; relying on names alone is false — names help, but descriptions carry the selection signal.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-45",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 1,
+      "stem": "The agent must escalate a complex billing dispute mid-process. The human agents receiving escalations do not have access to the conversation transcript. What should the escalation include?",
+      "options": [
+        "Only the customer's name and account ID, so the human can start a fresh investigation without inheriting the agent's framing or bias",
+        "A structured summary: customer ID, root cause analysis so far, relevant amounts and order numbers, and a recommended action",
+        "A sentiment score and a short note describing how upset the customer is, so the human can adjust their tone",
+        "The raw JSON of every tool result gathered during the session, so the human has the complete unfiltered record"
+      ],
+      "answer": 1,
+      "explanation": "Structured handoff protocols exist precisely because the receiving human lacks the transcript: the summary transfers the case state — identity, findings, figures, and a recommendation — so the customer never has to start over. Why not the others: a name-only handoff discards completed investigation and forces repetition; a sentiment score conveys mood, not case state; raw tool JSON transfers unprocessed noise and leaves the analysis to be redone.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-46",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 1,
+      "stem": "You are implementing the agent's core loop. Which control flow correctly determines when to keep executing tools and when to present the final response?",
+      "options": [
+        "Continue looping until the assistant's text contains a completion phrase like “I have resolved the issue”, then present that turn as final",
+        "Inspect `stop_reason`: while it is “`tool_use`”, execute the tools and return results; on “`end_turn`”, present the final response",
+        "Run exactly five iterations per case, since support tickets rarely need more tool calls than that and a fixed count keeps latency predictable",
+        "Stop as soon as any response contains a text content block, since text output indicates the model has finished calling tools"
+      ],
+      "answer": 1,
+      "explanation": "The agentic loop keys off `stop_reason`: “`tool_use`” means the model has requested tools and expects their results back; “`end_turn`” means it has finished reasoning and produced its answer. That signal is the designed termination mechanism. Why not the others: parsing natural language for a completion signal is a documented anti-pattern; a fixed iteration count makes an arbitrary cap the primary stopping mechanism; stopping on any text fails because responses can contain both text and `tool_use` blocks mid-task.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-47",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 5,
+      "stem": "A customer's first message is: “I want to speak to a human. Do not try to fix this yourself.” The issue looks like a routine replacement the agent could resolve. What should the agent do?",
+      "options": [
+        "Attempt the routine replacement first, since it is quick, and escalate only if that attempt fails",
+        "Run sentiment analysis on the message and escalate only if measured frustration exceeds a set threshold",
+        "Escalate immediately — an explicit request for a human is honored without first attempting investigation",
+        "Ask the customer three clarifying questions about the issue before deciding whether escalation is needed"
+      ],
+      "answer": 2,
+      "explanation": "Explicit customer demands for a human are a first-class escalation trigger, honored immediately. Overriding a stated preference to demonstrate capability damages trust regardless of how resolvable the issue looks. Why not the others: attempting resolution first and asking clarifying questions do exactly what the customer forbade; sentiment analysis substitutes an unreliable proxy for a signal that could not be clearer — the customer already said the words.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-48",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 1,
+      "stem": "A customer writes one message containing three concerns: a refund for a damaged item, a shipping address change, and a missing loyalty credit. How should the agent handle this?",
+      "options": [
+        "Resolve only the refund, since it was mentioned first, and wait for the customer to raise the other two in a follow-up message",
+        "Escalate immediately, since multi-issue messages exceed what a single agent turn can reliably track and resolve",
+        "Split it into three items, investigate each (in parallel where possible) with shared context, then send one unified resolution",
+        "Ask the customer to resend each issue as a separate message so every concern gets its own clean conversation thread"
+      ],
+      "answer": 2,
+      "explanation": "Multi-concern decomposition is the designed pattern: split the request into distinct items, investigate each against shared context, and respond once with a complete resolution — protecting first-contact resolution. Why not the others: resolving only the first issue or asking for separate messages silently drops or bounces concerns the customer already stated, directly harming FCR; immediate escalation hands off work that is well within capability.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-49",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 1,
+      "stem": "Company policy caps autonomous refunds at $500; larger refunds must go to a human. In testing, prompt instructions alone still let an occasional $650 refund through. What is the correct enforcement design?",
+      "options": [
+        "Add a hook that intercepts `process_refund` calls, blocks amounts above $500, and redirects to `escalate_to_human`",
+        "Move the $500 limit to the top of the system prompt and repeat it in every user turn so it stays salient in long sessions",
+        "Lower the model temperature to 0 so it follows the refund policy more consistently across repeated runs",
+        "Add the $500 limit to the `process_refund` tool description so the model reads it every time it selects the tool"
+      ],
+      "answer": 0,
+      "explanation": "Business rules with financial consequences need deterministic guarantees. A tool-call interception hook enforces the threshold in code — the violating call can never execute — while prompt-based approaches remain probabilistic. Why not the others: moving the limit in the prompt or into the tool description improves the odds but retains a non-zero failure rate, which the scenario shows is unacceptable here; lowering temperature misapplies a sampling parameter to a compliance problem.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-50",
+      "scenario": "Customer Support Resolution Agent",
+      "domain": 1,
+      "stem": "The agent calls `lookup_order` and your code executes it successfully. How does the model actually receive the order data so it can reason about the next action?",
+      "options": [
+        "The MCP server pushes the result directly into the model's working memory, so no message from your code is needed",
+        "The model re-reads the tool's description on the next turn, which your code updates to include the latest result",
+        "Nothing is required — the API executes client tools server-side and incorporates their results into the response automatically",
+        "Your code appends a tool result block, referencing the call's ID, to the message history and sends it in the next request"
+      ],
+      "answer": 3,
+      "explanation": "Tool execution is the harness's job: the loop appends the tool result to the conversation and re-invokes the model. That growing history is the only channel through which the model sees what tools returned. Why not the others: an MCP server pushing into model memory and the API executing tools automatically are mechanisms that do not exist — the API does not execute your tools; re-reading the tool description confuses static tool definitions with runtime results.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-51",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 3,
+      "stem": "Your CI job must run Claude Code non-interactively and produce review findings your pipeline can parse and post as inline PR comments. Which invocation is correct?",
+      "options": [
+        "claude “review this PR” in interactive mode, piped through `grep` to extract the findings from the prose output",
+        "`claude -p` “review this PR” with `--output-format json` and `--json-schema` for machine-parseable structured findings",
+        "claude `--batch` “review this PR” `--format=structured`, which emits the findings as one JSON object per line",
+        "`claude -p` “review this PR” alone, then regex-parsing the prose output in the pipeline to build inline comments"
+      ],
+      "answer": 1,
+      "explanation": "The CI trio: `-p` (`--print`) for non-interactive execution, `--output-format json` for machine-readable output, and `--json-schema` to enforce the findings structure your pipeline consumes — no prose parsing, no input hangs. Why not the others: plain `claude` piped through grep hangs waiting for interactive input and then scrapes prose; `--batch` with `--format=structured` invents flags that do not exist; `-p` alone solves the hang but leaves the pipeline regex-parsing unstructured text.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-52",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 3,
+      "stem": "CI-generated tests ignore your team's fixture library, duplicate helper setup, and test trivialities. Developers reject most of them. What is the configuration-level fix?",
+      "options": [
+        "Generate three times as many tests per run so that enough of them survive developer review each cycle",
+        "Have developers rewrite the rejected generated tests as a standing chore assigned in each sprint",
+        "Lower the temperature of the generation call so new tests follow the existing suite more closely",
+        "Document testing standards, what makes a test valuable, and the available fixtures in `CLAUDE.md`"
+      ],
+      "answer": 3,
+      "explanation": "CI invocations get their project context from `CLAUDE.md`. Standards, value criteria, and fixture documentation there directly raise generation quality — the model can only follow conventions it has been shown. Why not the others: generating more tests scales the reject pile; developer rewrites institutionalize rework instead of fixing its cause; lowering temperature reduces variability of output that is uninformed either way.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-53",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 4,
+      "stem": "Your team is deciding which CI workloads to move to the Message Batches API for its 50% cost savings. Which TWO statements are accurate? (Select TWO.)",
+      "options": [
+        "Batch processing suits latency-tolerant, non-blocking workloads like nightly test generation and weekly audits",
+        "Batches are guaranteed to complete within one hour, so they can safely back pre-merge checks at half the usual cost",
+        "The batch API supports multi-turn tool calling within a single request, so agentic review loops run unchanged",
+        "Blocking workflows like pre-merge checks should stay synchronous, since batches can take up to 24 hours with no SLA",
+        "Batch responses cannot be matched back to their requests, so each prompt must embed its own identifier"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "The batch decision rule in both directions: overnight and weekly jobs are the ideal profile for the discount; anything a developer waits on cannot tolerate a 24-hour, no-SLA window and stays synchronous. Why not the others: the one-hour guarantee and in-request tool calling are false — there is no latency guarantee, and mid-request tool execution is unsupported; unmatchable responses is false — `custom_id` exists precisely to correlate request/response pairs.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-54",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 4,
+      "stem": "The reviewer labels near-identical issues “critical” one day and “minor” the next. Severity-based merge gates are therefore unreliable. How do you get consistent severity classification?",
+      "options": [
+        "Define explicit criteria with concrete code examples for each severity level, giving the model something to match",
+        "Remove severity levels entirely and treat all findings equally, gating merges on their total count",
+        "Let the model choose severity freely but run it five times and average the ratings for each finding",
+        "Map severity to the line count of the affected code, so larger, more invasive changes automatically rank as more critical"
+      ],
+      "answer": 0,
+      "explanation": "Consistency comes from operational definitions: severity levels anchored by concrete examples give the classifier something to match, turning a vibe into a rubric. That is what makes severity gates dependable. Why not the others: removing severity discards the signal the merge gate needs; averaging five runs statistically launders an unanchored judgment; line-count mapping measures size, not impact — a one-line auth bypass outranks a fifty-line comment tweak.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-55",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 4,
+      "stem": "The reviewer keeps flagging your codebase's accepted idiomatic patterns (e.g., intentional fall-throughs with comments) as bugs, while your detailed prose instructions haven't fixed it. What is the most effective addition?",
+      "options": [
+        "A rule that any code containing an explanatory comment is acceptable and should never be flagged",
+        "An instruction to “use good judgment about idioms” placed at the top of the existing prose instructions for emphasis",
+        "Few-shot examples contrasting accepted patterns with genuine issues, with reasoning for why each is or isn't reportable",
+        "A rule excluding any file that contains one of the idiomatic patterns from review altogether"
+      ],
+      "answer": 2,
+      "explanation": "When prose fails to convey a judgment boundary, examples carry it: contrasted acceptable-versus-genuine cases with reasoning teach a distinction the model can generalize — the documented strength of few-shot prompting for false-positive reduction. Why not the others: the comment rule creates a trivially wrong rule any commented bug defeats; “use good judgment” restates the goal without transferring the judgment; excluding those files exempts exactly the code that most needs reviewing.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-56",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 3,
+      "stem": "Reviews re-run after each new commit to a PR, and the bot re-posts the same findings every time — developers now mute it. How should re-reviews be designed?",
+      "options": [
+        "Include the prior review's findings in context and report only new issues or earlier ones still unaddressed",
+        "Review only the newest commit's diff in isolation, so findings from earlier commits can't be repeated",
+        "Limit reviews to one per PR, run on the first push, regardless of any subsequent commits",
+        "Re-post all findings on each run but reformatted and reworded so they read as fresh feedback"
+      ],
+      "answer": 0,
+      "explanation": "Duplicate suppression is a context design problem: give the reviewer its own prior findings and the explicit instruction to report deltas — new issues plus unresolved carryovers — and the noise stops while coverage remains complete. Why not the others: diff-only review misses issues that emerge from interaction with earlier commits; one review per PR leaves everything after the first push unreviewed; reformatting disguises the spam developers already muted.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-57",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 4,
+      "stem": "You are adding few-shot examples to the review prompt. Which TWO practices reflect how few-shot prompting works best? (Select TWO.)",
+      "options": [
+        "Include as many examples as possible — twenty or more — so that every edge case in the codebase is covered explicitly",
+        "Use 2–4 targeted examples aimed at ambiguous scenarios, showing why one action was chosen over plausible alternatives",
+        "Once examples are added, the explicit review criteria become unnecessary and can be removed to save tokens",
+        "Rely on examples only for prose tasks, since they don't transfer to code review and add noise to the prompt",
+        "Include examples showing the exact output format — location, issue, severity, suggested fix — for consistent findings"
+      ],
+      "answer": [
+        1,
+        4
+      ],
+      "explanation": "Effective few-shot work is targeted and demonstrative: a handful of examples aimed at genuine ambiguity, with reasoning shown, plus format demonstrations that lock output structure — quality of targeting over quantity. Why not the others: twenty-plus examples bloat context and dilute the signal of the examples that matter; dropping criteria and prose-only examples are false — examples complement explicit criteria, and code review is a prime few-shot use case.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-58",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 4,
+      "stem": "Findings in the “code style” category are 70% false positives, and developers have begun dismissing security findings too — trust in the whole reviewer is collapsing. What is the right operational move?",
+      "options": [
+        "Ship more style findings with clearer rationale to demonstrate the category's value to developers",
+        "Temporarily disable the style category while its prompts are improved, then re-enable it once precision recovers",
+        "Rename the “code style” category to “code quality” so its findings carry more weight and urgency with developers",
+        "Ask developers to tolerate the noise during the tuning period and keep triaging every finding"
+      ],
+      "answer": 1,
+      "explanation": "High false-positive categories are contagious: they teach developers to dismiss everything. Disabling the offender protects the credibility of accurate categories while its prompts are fixed offline — trust is the system's real asset. Why not the others: shipping more style findings doubles down on the noise destroying trust; renaming relabels the same false positives; asking for tolerance asks humans to absorb a cost the configuration should eliminate.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-59",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 4,
+      "stem": "Your review prompt says “be conservative and only report high-confidence findings,” yet false positives remain high. What does effective precision engineering look like instead?",
+      "options": [
+        "Add “be very, very conservative” and capitalize it so the instruction carries stronger emphasis",
+        "Report all findings but sort them by the model's self-stated confidence so reviewers always see the strongest ones first",
+        "Reduce the number of files reviewed per run so the model can apply more scrutiny to each one",
+        "Replace confidence language with explicit criteria: which issue types to report (bugs, security) and which to skip"
+      ],
+      "answer": 3,
+      "explanation": "Vague conservatism doesn't transfer — specific criteria do. Defining reportable versus skippable categories with concrete boundaries gives the model an operable decision rule, which is what actually moves precision. Why not the others: stronger emphasis intensifies an instruction that has no operational content; confidence sorting reorders noise instead of reducing it — self-stated confidence is poorly calibrated; fewer files per run reviews less code with the same faulty judgment.",
+      "sources": []
+    },
+    {
+      "id": "architect-foundations-vsouto-1-60",
+      "scenario": "Claude Code for Continuous Integration",
+      "domain": 3,
+      "stem": "You notice that when the same Claude Code session that generated a change also reviews it, the review is conspicuously gentle — missing issues an independent reviewer catches. Why, and what is the design implication?",
+      "options": [
+        "The model is defaulting to politeness toward the author; add an instruction telling it to review more harshly",
+        "Same-tier models can't critique their own output, so reviews should always be performed by a larger model tier",
+        "The session keeps its generation reasoning and rarely questions its own choices, so review in an independent instance",
+        "Keep the same session but wait for the generation's prompt cache to expire before asking it to review the whole change"
+      ],
+      "answer": 2,
+      "explanation": "Session context isolation matters for review integrity: the generating session carries the rationale that produced the code, biasing it toward its own choices. An independent instance evaluates the code on its own terms. Why not the others: harsher instructions misread a context effect as a personality setting; a larger tier changes capability when the problem is contaminated context — the same model reviews well when independent; waiting out the prompt cache keeps the same contaminated session — the mechanism is about context, not timing.",
+      "sources": []
+    }
+  ]
+};
