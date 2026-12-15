@@ -7,6 +7,8 @@ const trust = require("../site/trust.js");
 
 const EXAMS = path.join(__dirname, "..", "exams");
 const KIND_ORDER = { samples: 0, mock: 1, practice: 2 };
+// Community exams must have at least this share of questions citing Anthropic or MCP docs.
+const MIN_CITED = 70;
 
 function load(file) {
   const sandbox = { window: {} };
@@ -23,6 +25,10 @@ for (const cert of fs.readdirSync(EXAMS).sort()) {
     const d = load(path.join(dir, f));
     const id = cert + "/" + f.replace(/\.js$/, "");
     if (d.id !== id) throw new Error(`${f}: id is "${d.id}", expected "${id}"`);
+    const t = trust.summarize(d);
+    if (t.official < 100 && t.cited < MIN_CITED) {
+      throw new Error(`${id}: only ${t.cited}% of questions cite Anthropic docs (minimum ${MIN_CITED}%)`);
+    }
     list.push({
       exam: id,
       name: d.name,

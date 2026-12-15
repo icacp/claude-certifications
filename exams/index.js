@@ -19,108 +19,6 @@ window.EXAMS_INDEX = {
       }
     },
     {
-      "exam": "architect-foundations/aicertificates-1",
-      "name": "AI Certificates mock 1",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 9,
-      "source": [
-        "AI Certificates (Matthew Hartman)",
-        "https://aicertificates.study/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/vsouto-1",
-      "name": "CCA-F Practice mock 1",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 11,
-      "source": [
-        "Victor V. Souto (ccaf-practice)",
-        "https://github.com/vsouto/ccaf-practice"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/vsouto-2",
-      "name": "CCA-F Practice mock 2",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Victor V. Souto (ccaf-practice)",
-        "https://github.com/vsouto/ccaf-practice"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/community-mix-1",
-      "name": "Community mix 1",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 9,
-      "source": [
-        "Preporato, CCA-F Practice, Zero to Hero, CertSafari, Your AI Department, Cred Farmer, Claude Mock Exams",
-        "https://github.com/preporato/claude-certification-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 13,
-        "uncited": 87
-      }
-    },
-    {
-      "exam": "architect-foundations/community-mix-2",
-      "name": "Community mix 2",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 4,
-      "source": [
-        "Cred Farmer, Claude Mock Exams, CertSafari, CCA-F Practice, Your AI Department, Preporato, Zero to Hero",
-        "https://credfarmer.com/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 10,
-        "uncited": 90
-      }
-    },
-    {
-      "exam": "architect-foundations/community-mix-3",
-      "name": "Community mix 3",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 9,
-      "source": [
-        "CertSafari, Zero to Hero, CCA-F Practice, Claude Mock Exams, Preporato, Cred Farmer, Your AI Department",
-        "https://www.certsafari.com/anthropic"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 13,
-        "uncited": 87
-      }
-    },
-    {
       "exam": "architect-foundations/credfarmer-1",
       "name": "Cred Farmer mock 1",
       "kind": "mock",
@@ -138,23 +36,6 @@ window.EXAMS_INDEX = {
       }
     },
     {
-      "exam": "architect-foundations/paluch",
-      "name": "Szymon Paluch mock",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Szymon Paluch",
-        "https://szymonpaluch.com/claude-certified-architect-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
       "exam": "architect-foundations/timo",
       "name": "Timo Labs mock",
       "kind": "mock",
@@ -169,159 +50,6 @@ window.EXAMS_INDEX = {
         "official": 0,
         "cited": 100,
         "uncited": 0
-      }
-    },
-    {
-      "exam": "architect-foundations/utkarsh-1",
-      "name": "Utkarsh Agarwal mock 1",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/utkarsh-2",
-      "name": "Utkarsh Agarwal mock 2",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 2,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/utkarsh-3",
-      "name": "Utkarsh Agarwal mock 3",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 3,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/utkarsh-4",
-      "name": "Utkarsh Agarwal mock 4",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 4,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/utkarsh-5",
-      "name": "Utkarsh Agarwal mock 5",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 4,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/utkarsh-6",
-      "name": "Utkarsh Agarwal mock 6",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 5,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/youraidept-1",
-      "name": "Your AI Department mock 1",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Your AI Department (YAID)",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/youraidept-2",
-      "name": "Your AI Department mock 2",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Your AI Department (YAID)",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-foundations/youraidept-3",
-      "name": "Your AI Department mock 3",
-      "kind": "mock",
-      "questions": 60,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Your AI Department (YAID)",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
       }
     },
     {
@@ -378,57 +106,6 @@ window.EXAMS_INDEX = {
       }
     },
     {
-      "exam": "architect-professional/aicertificates-1",
-      "name": "AI Certificates mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "AI Certificates (Matthew Hartman)",
-        "https://aicertificates.study/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/community-mix-1",
-      "name": "Community mix 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 12,
-      "source": [
-        "CertSafari, Anurag Sirish, Preporato, CertifyDeck, Your AI Department, Claude Mock Exams, AI Certificates, Cred Farmer, Zero to Hero",
-        "https://www.certsafari.com/anthropic"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 16,
-        "uncited": 84
-      }
-    },
-    {
-      "exam": "architect-professional/community-mix-2",
-      "name": "Community mix 2",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 11,
-      "source": [
-        "Preporato, AI Certificates, Claude Mock Exams, Cred Farmer, Your AI Department, CertSafari, CertifyDeck, Anurag Sirish",
-        "https://github.com/preporato/claude-certification-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 14,
-        "uncited": 86
-      }
-    },
-    {
       "exam": "architect-professional/credfarmer-1",
       "name": "Cred Farmer mock 1",
       "kind": "mock",
@@ -460,159 +137,6 @@ window.EXAMS_INDEX = {
         "official": 0,
         "cited": 100,
         "uncited": 0
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-1",
-      "name": "Suraj Adsul mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 7,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-2",
-      "name": "Suraj Adsul mock 2",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 11,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-3",
-      "name": "Suraj Adsul mock 3",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 9,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-4",
-      "name": "Suraj Adsul mock 4",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 15,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-5",
-      "name": "Suraj Adsul mock 5",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 12,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-6",
-      "name": "Suraj Adsul mock 6",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 10,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-7",
-      "name": "Suraj Adsul mock 7",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 11,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-8",
-      "name": "Suraj Adsul mock 8",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 13,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/surajadsul-9",
-      "name": "Suraj Adsul mock 9",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 5,
-      "source": [
-        "Suraj Adsul (ccarp-practice-exams)",
-        "https://github.com/SurajAdsul/ccarp-practice-exams"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
       }
     },
     {
@@ -650,74 +174,6 @@ window.EXAMS_INDEX = {
       }
     },
     {
-      "exam": "architect-professional/utkarsh-1",
-      "name": "Utkarsh Agarwal mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 7,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/utkarsh-2",
-      "name": "Utkarsh Agarwal mock 2",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 7,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/utkarsh-3",
-      "name": "Utkarsh Agarwal mock 3",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 7,
-      "source": [
-        "Utkarsh Agarwal (claude-architect-exam-guide)",
-        "https://github.com/utkarsh1agarwal/claude-architect-exam-guide"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "architect-professional/youraidept-1",
-      "name": "Your AI Department mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Your AI Department (YAID)",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
       "exam": "architect-professional/codedevloper-1",
       "name": "Zero to Hero mock 1",
       "kind": "mock",
@@ -750,23 +206,6 @@ window.EXAMS_INDEX = {
         "cited": 84,
         "uncited": 16
       }
-    },
-    {
-      "exam": "architect-professional/community-practice",
-      "name": "Community practice set",
-      "kind": "practice",
-      "questions": 62,
-      "minutes": 106,
-      "multi": 17,
-      "source": [
-        "AI Certificates, Anurag Sirish, CertSafari, Claude Mock Exams, Zero to Hero, Cred Farmer, CertifyDeck, Preporato, Your AI Department",
-        "https://aicertificates.study/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 11,
-        "uncited": 89
-      }
     }
   ],
   "associate-foundations": [
@@ -788,91 +227,6 @@ window.EXAMS_INDEX = {
       }
     },
     {
-      "exam": "associate-foundations/aicertificates-1",
-      "name": "AI Certificates mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 9,
-      "source": [
-        "AI Certificates (Matthew Hartman)",
-        "https://aicertificates.study/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "associate-foundations/community-mix-1",
-      "name": "Community mix 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 17,
-      "source": [
-        "Claude Mock Exams, Zero to Hero, Practica, Your AI Department, Cred Farmer, Preporato, CertSafari, AI Certificates",
-        "https://claudemockexams.com/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 20,
-        "uncited": 80
-      }
-    },
-    {
-      "exam": "associate-foundations/community-mix-2",
-      "name": "Community mix 2",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 13,
-      "source": [
-        "Zero to Hero, AI Certificates, Practica, CertSafari, Claude Mock Exams, Cred Farmer, Preporato, Your AI Department",
-        "https://github.com/codedevloper/claude-certification-zero-to-hero"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 26,
-        "uncited": 74
-      }
-    },
-    {
-      "exam": "associate-foundations/community-mix-3",
-      "name": "Community mix 3",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 15,
-      "source": [
-        "Practica, AI Certificates, Claude Mock Exams, Preporato, Zero to Hero, CertSafari, Cred Farmer, Your AI Department",
-        "https://certprep.practica.asia/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 37,
-        "uncited": 63
-      }
-    },
-    {
-      "exam": "associate-foundations/community-mix-4",
-      "name": "Community mix 4",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 7,
-      "source": [
-        "Zero to Hero, Practica, Your AI Department, Preporato, CertSafari, AI Certificates, Claude Mock Exams, Cred Farmer",
-        "https://github.com/codedevloper/claude-certification-zero-to-hero"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 30,
-        "uncited": 70
-      }
-    },
-    {
       "exam": "associate-foundations/credfarmer-1",
       "name": "Cred Farmer mock 1",
       "kind": "mock",
@@ -887,23 +241,6 @@ window.EXAMS_INDEX = {
         "official": 0,
         "cited": 100,
         "uncited": 0
-      }
-    },
-    {
-      "exam": "associate-foundations/practica-1",
-      "name": "Practica mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 17,
-      "source": [
-        "Practica Cert Prep",
-        "https://certprep.practica.asia/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
       }
     },
     {
@@ -938,23 +275,6 @@ window.EXAMS_INDEX = {
         "official": 0,
         "cited": 100,
         "uncited": 0
-      }
-    },
-    {
-      "exam": "associate-foundations/youraidept-1",
-      "name": "Your AI Department mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Your AI Department (YAID)",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
       }
     },
     {
@@ -994,57 +314,6 @@ window.EXAMS_INDEX = {
       }
     },
     {
-      "exam": "developer-foundations/aicertificates-1",
-      "name": "AI Certificates mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 8,
-      "source": [
-        "AI Certificates (Matthew Hartman)",
-        "https://aicertificates.study/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "developer-foundations/community-mix-1",
-      "name": "Community mix 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 9,
-      "source": [
-        "Your AI Department, CertSafari, Cred Farmer, Preporato, Claude Mock Exams, Practica",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 7,
-        "uncited": 93
-      }
-    },
-    {
-      "exam": "developer-foundations/community-mix-2",
-      "name": "Community mix 2",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 8,
-      "source": [
-        "CertSafari, Your AI Department, Claude Mock Exams, Preporato, Cred Farmer",
-        "https://www.certsafari.com/anthropic"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 11,
-        "uncited": 89
-      }
-    },
-    {
       "exam": "developer-foundations/credfarmer-1",
       "name": "Cred Farmer mock 1",
       "kind": "mock",
@@ -1059,40 +328,6 @@ window.EXAMS_INDEX = {
         "official": 0,
         "cited": 100,
         "uncited": 0
-      }
-    },
-    {
-      "exam": "developer-foundations/practica-1",
-      "name": "Practica mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 16,
-      "source": [
-        "Practica Cert Prep",
-        "https://certprep.practica.asia/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "developer-foundations/practica-2",
-      "name": "Practica mock 2",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 14,
-      "source": [
-        "Practica Cert Prep",
-        "https://certprep.practica.asia/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
       }
     },
     {
@@ -1128,40 +363,6 @@ window.EXAMS_INDEX = {
         "cited": 100,
         "uncited": 0
       }
-    },
-    {
-      "exam": "developer-foundations/youraidept-1",
-      "name": "Your AI Department mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Your AI Department (YAID)",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "developer-foundations/community-practice",
-      "name": "Community practice set",
-      "kind": "practice",
-      "questions": 36,
-      "minutes": 62,
-      "multi": 5,
-      "source": [
-        "CertSafari, Claude Mock Exams, Cred Farmer, Preporato, Your AI Department",
-        "https://www.certsafari.com/anthropic"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 8,
-        "uncited": 92
-      }
     }
   ],
   "developer-professional": [
@@ -1180,57 +381,6 @@ window.EXAMS_INDEX = {
         "official": 100,
         "cited": 0,
         "uncited": 0
-      }
-    },
-    {
-      "exam": "developer-professional/aicertificates-1",
-      "name": "AI Certificates mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 10,
-      "source": [
-        "AI Certificates (Matthew Hartman)",
-        "https://aicertificates.study/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
-      "exam": "developer-professional/community-mix-1",
-      "name": "Community mix 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 15,
-      "source": [
-        "CertSafari, Practica, Preporato, Cred Farmer, Your AI Department",
-        "https://www.certsafari.com/anthropic"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 10,
-        "uncited": 90
-      }
-    },
-    {
-      "exam": "developer-professional/community-mix-2",
-      "name": "Community mix 2",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 9,
-      "source": [
-        "Your AI Department, Preporato, Practica, CertSafari, Cred Farmer",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 11,
-        "uncited": 89
       }
     },
     {
@@ -1268,23 +418,6 @@ window.EXAMS_INDEX = {
       }
     },
     {
-      "exam": "developer-professional/practica-1",
-      "name": "Practica mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 12,
-      "source": [
-        "Practica Cert Prep",
-        "https://certprep.practica.asia/"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
-      }
-    },
-    {
       "exam": "developer-professional/paluch",
       "name": "Szymon Paluch mock",
       "kind": "mock",
@@ -1316,23 +449,6 @@ window.EXAMS_INDEX = {
         "official": 0,
         "cited": 100,
         "uncited": 0
-      }
-    },
-    {
-      "exam": "developer-professional/youraidept-1",
-      "name": "Your AI Department mock 1",
-      "kind": "mock",
-      "questions": 70,
-      "minutes": 120,
-      "multi": 0,
-      "source": [
-        "Your AI Department (YAID)",
-        "https://youraidept.com/network/claude-certification-practice-exam"
-      ],
-      "trust": {
-        "official": 0,
-        "cited": 0,
-        "uncited": 100
       }
     }
   ]
